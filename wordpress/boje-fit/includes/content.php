@@ -30,15 +30,15 @@ function boje_fit_page_content() {
 			. '<li><strong>Length:</strong> from the top of the shoulder down to where you want the hem to fall.</li></ul>'
 			. '<p>Measure over light clothing and keep the tape snug but not tight. Every item in a set can be a different size, or custom.</p>' ),
 		'faqs'            => array( 'FAQs',
-			'<h3>How do I pay?</h3><p>By bank transfer. After you place your order you get our bank details and your order number. Use the order number as the payment reference, then upload your proof of payment on your order page.</p>'
+			'<h3>How do I pay?</h3><p>Online with Paystack (card, bank transfer or USSD), and your order is confirmed straight away. You can also pay by direct bank transfer: after you place your order you get our bank details and your order number. Use the order number as the payment reference, then upload your proof of payment on your order page.</p>'
 			. '<h3>When will my order ship?</h3><p>Once your payment is confirmed. Standard sizes are prepared within a few working days. Custom-size items need about ' . (int) boje_fit_opt( 'custom_days' ) . ' extra working days to make.</p>'
 			. '<h3>Can I order my own measurements?</h3><p>Yes. On any outfit page, choose "Custom" for an item and enter your measurements. A small custom-size fee is added and shown before you order.</p>'
 			. '<h3>Can I mix sizes in a set?</h3><p>Yes. Each item in a set has its own size, so you can wear a small top with medium trousers.</p>'
-			. '<h3>Do you ship outside Nigeria?</h3><p>Yes, to Africa, Europe and North America. Choose your carrier at checkout; the price depends on the parcel weight and where it is going.</p>'
-			. '<h3>What if I do not pay?</h3><p>Orders without payment or proof of payment are cancelled after ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours.</p>' ),
+			. '<h3>How much is delivery?</h3><p>Within Nigeria, delivery is priced by state. Outside Nigeria, it depends on the country and the total weight of your parcel. You see the exact price and delivery time at checkout as soon as you enter your address.</p><h3>Do you ship outside Nigeria?</h3><p>Yes, to most countries, for parcels up to ' . (int) boje_rates_intl_max() . ' kg. For anything heavier, contact us and we will arrange it with you.</p>'
+			. '<h3>What if I do not pay?</h3><p>Bank transfer orders without payment or proof of payment are cancelled after ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours.</p>' ),
 		'order-policy'    => array( 'Order policy',
-			'<p>Your order is confirmed once we receive your bank transfer. Please use your order number as the payment reference and upload your proof of payment on your order page.</p>'
-			. '<p>Orders that are not paid within ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours are cancelled automatically.</p>'
+			'<p>Orders paid online with Paystack are confirmed straight away. If you choose direct bank transfer, your order is confirmed once we receive the payment. Please use your order number as the payment reference and upload your proof of payment on your order page.</p>'
+			. '<p>Bank transfer orders that are not paid within ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours are cancelled automatically.</p>'
 			. '<p>We start making custom-size items once payment is confirmed, so measurements cannot be changed after that. Please check them carefully before you order.</p>'
 			. '<p>Prices are in Nigerian naira (NGN). Shipping is added at checkout.</p>' ),
 		'return-policy'   => array( 'Return policy',
@@ -47,8 +47,8 @@ function boje_fit_page_content() {
 			. '<p>If an item is faulty or wrong, we cover the return shipping and repair, remake or refund it. Otherwise return shipping is paid by the customer.</p>'
 			. '<p>Refunds are made by bank transfer within 7 working days of receiving the return.</p>' ),
 		'shipping-policy' => array( 'Shipping policy',
-			'<p>We ship within Nigeria and to Africa, Europe and North America with DHL, FedEx, UPS and Redwood.</p>'
-			. '<p>Shipping is worked out from the total weight of your order (packaging included), the destination and the carrier you choose at checkout. The delivery time for each carrier is shown next to its price.</p>'
+			'<p>We deliver to all 36 states of Nigeria and the FCT, and to most countries abroad, through our shipping partner.</p>'
+			. '<p>Within Nigeria, the delivery price depends on your state, with a small charge for each extra kilogram on heavier parcels. Outside Nigeria, it depends on the country and the total weight of your order (packaging included), for parcels up to ' . (int) boje_rates_intl_max() . ' kg. The price and the delivery time in working days are shown at checkout before you pay.</p>'
 			. '<p>Orders ship once payment is confirmed. Custom-size items ship after they are made. You will get an email when your order is on its way.</p>'
 			. '<p>Any customs duties or import taxes outside Nigeria are paid by the customer.</p>' ),
 	);

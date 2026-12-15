@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Boje Fit
- * Description: Outfit items with standard or custom sizes, versions and extras, carrier shipping by weight, and the pay-by-transfer flow for the Boje Ambrose store.
- * Version: 1.3.0
+ * Description: Outfit items with standard or custom sizes, versions and extras, shipping rate tables (Nigeria by state, abroad by country and weight), and the pay-by-transfer flow for the Boje Ambrose store.
+ * Version: 1.5.0
  * Author: Boje Ambrose
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_FIT_VERSION', '1.3.0' );
+define( 'BOJE_FIT_VERSION', '1.5.0' );
 define( 'BOJE_FIT_FILE', __FILE__ );
 define( 'BOJE_FIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BOJE_FIT_URL', plugin_dir_url( __FILE__ ) );
@@ -22,6 +22,7 @@ require_once BOJE_FIT_DIR . 'includes/product-meta.php';
 require_once BOJE_FIT_DIR . 'includes/cart.php';
 require_once BOJE_FIT_DIR . 'includes/bank-transfer.php';
 require_once BOJE_FIT_DIR . 'includes/newsletter.php';
+require_once BOJE_FIT_DIR . 'includes/rates.php';
 require_once BOJE_FIT_DIR . 'includes/content.php';
 require_once BOJE_FIT_DIR . 'includes/setup.php';
 
@@ -30,8 +31,15 @@ add_action( 'woocommerce_shipping_init', function () {
 } );
 add_filter( 'woocommerce_shipping_methods', function ( $methods ) {
 	$methods['boje_carriers'] = 'Boje_Carrier_Shipping';
+	$methods['boje_rates']    = 'Boje_Rate_Table_Shipping';
 	return $methods;
 } );
+
+add_action( 'init', function () {
+	if ( function_exists( 'WC' ) && false === get_option( 'boje_rates_ng', false ) ) {
+		boje_rates_seed();
+	}
+}, 20 );
 
 register_activation_hook( __FILE__, function () {
 	if ( ! wp_next_scheduled( 'boje_fit_hourly' ) ) {

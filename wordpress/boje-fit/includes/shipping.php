@@ -79,3 +79,41 @@ class Boje_Carrier_Shipping extends WC_Shipping_Method {
 		}
 	}
 }
+
+/**
+ * "Rate tables" shipping method: one delivery price from the shipping agent's tables
+ * (Nigeria by state, abroad by country and weight). Tables live in WooCommerce > Shipping rates.
+ */
+class Boje_Rate_Table_Shipping extends WC_Shipping_Method {
+
+	public function __construct( $instance_id = 0 ) {
+		$this->id                 = 'boje_rates';
+		$this->instance_id        = absint( $instance_id );
+		$this->method_title       = 'Rate tables (Boje)';
+		$this->method_description = 'One delivery price from the tables in WooCommerce > Shipping rates: by state in Nigeria, by country and parcel weight abroad.';
+		$this->supports           = array( 'shipping-zones', 'instance-settings', 'instance-settings-modal' );
+		$this->instance_form_fields = array(
+			'title' => array( 'title' => 'Title', 'type' => 'text', 'default' => 'Delivery' ),
+		);
+		$this->init_settings();
+		$this->title = $this->get_option( 'title', 'Delivery' );
+	}
+
+	public function calculate_shipping( $package = array() ) {
+		$dest = $package['destination'] ?? array();
+		$w    = Boje_Carrier_Shipping::package_weight( $package );
+		$q    = boje_rates_quote( $dest['country'] ?? '', $dest['state'] ?? '', $w );
+		if ( ! $q ) {
+			return;
+		}
+		$this->add_rate(
+			array(
+				'id'        => $this->get_rate_id(),
+				'label'     => $q['label'] . ( $q['days'] ? ' (' . $q['days'] . ' working days)' : '' ),
+				'cost'      => $q['cost'],
+				'package'   => $package,
+				'meta_data' => array( 'Parcel weight' => wc_format_weight( round( $w, 2 ) ), 'Rate' => $q['note'] ),
+			)
+		);
+	}
+}

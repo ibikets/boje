@@ -32,7 +32,7 @@ function boje_fit_setup_page() {
 			$parts = array(
 				'settings' => 'Store settings: Naira with no decimals, kg and cm, Nigeria as the store country, guest checkout',
 				'payments' => 'Payments: turn on Direct bank transfer only (add your bank account details afterwards)',
-				'shipping' => 'Shipping zones: Nigeria, Africa, Europe, North America, each with DHL, FedEx, UPS and Redwood demo rates',
+				'shipping' => 'Shipping: Nigeria priced by state, every other country by country and weight, using the tables in WooCommerce > Shipping rates (replaces the old carrier zones)',
 				'catalog'  => 'Categories and the 5 sample outfits from the prototype, with photos',
 				'pages'    => 'Pages: home, about, contact, size guide, FAQs and policies; classic cart and checkout; menus',
 				'story'    => 'Brand story: replace the About us page text with the Boje Ambrose story (overwrites edits to that page)',
@@ -110,32 +110,7 @@ function boje_fit_run_setup( $parts ) {
 	}
 
 	if ( in_array( 'shipping', $parts, true ) && class_exists( 'WC_Shipping_Zone' ) ) {
-		$zones = array(
-			'Nigeria'       => array( array( 'country', 'NG' ), "DHL | 6000 | 1800 | 1 to 2\nFedEx | 6500 | 1900 | 1 to 2\nUPS | 6300 | 1850 | 1 to 3\nRedwood | 4500 | 1400 | 2 to 4" ),
-			'Africa'        => array( array( 'continent', 'AF' ), "DHL | 22000 | 6500 | 3 to 5\nFedEx | 24000 | 7000 | 3 to 5\nUPS | 23500 | 6800 | 3 to 6\nRedwood | 18000 | 5200 | 5 to 8" ),
-			'Europe'        => array( array( 'continent', 'EU' ), "DHL | 28000 | 8000 | 2 to 4\nFedEx | 30000 | 8200 | 2 to 4\nUPS | 29500 | 8100 | 2 to 5\nRedwood | 24000 | 6800 | 5 to 8" ),
-			'North America' => array( array( 'continent', 'NA' ), "DHL | 32000 | 9000 | 3 to 5\nFedEx | 31000 | 9200 | 3 to 5\nUPS | 30500 | 9100 | 3 to 5\nRedwood | 27000 | 7800 | 6 to 9" ),
-		);
-		$existing = array();
-		foreach ( WC_Shipping_Zones::get_zones() as $z ) {
-			$existing[] = $z['zone_name'];
-		}
-		$order = 0;
-		foreach ( $zones as $name => $z ) {
-			$order++;
-			if ( in_array( $name, $existing, true ) ) {
-				continue;
-			}
-			$zone = new WC_Shipping_Zone();
-			$zone->set_zone_name( $name );
-			$zone->set_zone_order( $order );
-			$zone->add_location( $z[0][1], $z[0][0] );
-			$zone->save();
-			$iid = $zone->add_shipping_method( 'boje_carriers' );
-			update_option( 'woocommerce_boje_carriers_' . $iid . '_settings', array( 'title' => 'Delivery', 'rates' => $z[1] ) );
-			$log[] = 'Shipping zone added: ' . $name . '.';
-		}
-		$log[] = 'Shipping rates are demo values from the prototype. Edit them in WooCommerce, Settings, Shipping.';
+		$log = array_merge( $log, boje_fit_setup_shipping() );
 	}
 
 	if ( in_array( 'catalog', $parts, true ) ) {
@@ -331,4 +306,72 @@ function boje_fit_setup_pages() {
 		$log[] = 'Home page photos set (change them in Appearance, Customize, Boje home page).';
 	}
 	return $log;
+}
+
+/** Shipping zones for the rate tables: one Nigeria zone, and every other country through "Locations not covered". */
+function boje_fit_setup_shipping() {
+	$log = array();
+	boje_rates_seed();
+	// Remove the old demo carrier zones.
+	foreach ( WC_Shipping_Zones::get_zones() as $z ) {
+		$zone = new WC_Shipping_Zone( $z['id'] );
+		foreach ( $zone->get_shipping_methods() as $m ) {
+			if ( 'boje_carriers' === $m->id && 'Nigeria' !== $z['zone_name'] ) {
+				WC_Shipping_Zones::delete_zone( $z['id'] );
+				$log[] = 'Old shipping zone removed: ' . $z['zone_name'] . '.';
+				continue 2;
+			}
+		}
+	}
+	// Nigeria zone with the state table.
+	$ng = null;
+	foreach ( WC_Shipping_Zones::get_zones() as $z ) {
+		if ( 'Nigeria' === $z['zone_name'] ) {
+			$ng = new WC_Shipping_Zone( $z['id'] );
+		}
+	}
+	if ( ! $ng ) {
+		$ng = new WC_Shipping_Zone();
+		$ng->set_zone_name( 'Nigeria' );
+		$ng->set_zone_order( 1 );
+		$ng->add_location( 'NG', 'country' );
+		$ng->save();
+	}
+	$log = array_merge( $log, boje_fit_zone_use_rates( $ng, 'Nigeria' ) );
+	// Everywhere else.
+	$log = array_merge( $log, boje_fit_zone_use_rates( new WC_Shipping_Zone( 0 ), 'Every other country' ) );
+	// Refresh pages that still describe the old carriers or bank-transfer-only payment (pages edited by hand are left alone).
+	$content = boje_fit_page_content();
+	$old     = array( 'DHL, FedEx', 'Choose your carrier', '<p>By bank transfer. After you place', 'confirmed once we receive your bank transfer' );
+	foreach ( array( 'faqs', 'order-policy', 'shipping-policy' ) as $slug ) {
+		$pg = get_page_by_path( $slug );
+		if ( ! $pg ) {
+			continue;
+		}
+		foreach ( $old as $o ) {
+			if ( false !== strpos( $pg->post_content, $o ) ) {
+				wp_update_post( array( 'ID' => $pg->ID, 'post_content' => $content[ $slug ][1] ) );
+				$log[] = 'Page updated for the new delivery prices and Paystack: ' . $content[ $slug ][0] . '.';
+				break;
+			}
+		}
+	}
+	$log[] = 'Delivery prices come from WooCommerce > Shipping rates. Sample prices are filled in until the shipping agent sends the real list.';
+	return $log;
+}
+
+function boje_fit_zone_use_rates( $zone, $label ) {
+	$has = false;
+	foreach ( $zone->get_shipping_methods() as $iid => $m ) {
+		if ( 'boje_carriers' === $m->id ) {
+			$zone->delete_shipping_method( $iid );
+		} elseif ( 'boje_rates' === $m->id ) {
+			$has = true;
+		}
+	}
+	if ( ! $has ) {
+		$zone->add_shipping_method( 'boje_rates' );
+		return array( $label . ': delivery priced from the rate tables.' );
+	}
+	return array();
 }
