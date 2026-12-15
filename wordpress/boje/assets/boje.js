@@ -1,5 +1,14 @@
 /* Boje Ambrose theme: menu drawer, search, quick view, outfit gallery and zoom. */
 ( function () {
+	/* Gentle fade-in for story sections as they scroll into view. */
+	if ( 'IntersectionObserver' in window ) {
+		document.documentElement.classList.add( 'js' );
+		var io = new IntersectionObserver( function ( es ) {
+			es.forEach( function ( e ) { if ( e.isIntersecting ) { e.target.classList.add( 'in' ); io.unobserve( e.target ); } } );
+		}, { rootMargin: '0px 0px -8% 0px' } );
+		var watch = function () { document.querySelectorAll( '.reveal' ).forEach( function ( el ) { io.observe( el ); } ); };
+		if ( document.readyState === 'loading' ) { document.addEventListener( 'DOMContentLoaded', watch ); } else { watch(); }
+	}
 	var $ = function ( s, r ) { return ( r || document ).querySelector( s ); };
 	var layer = $( '#layer' );
 	var lastFocus = null;

@@ -16,16 +16,7 @@ function boje_fit_page_content() {
 		. '</tbody></table>';
 
 	return array(
-		'about'           => array( 'About us',
-			'<h2>Our story</h2>'
-			. '<p>Boje Ambrose began with a simple idea: what we wear should carry where we come from, and move with where we are going.</p>'
-			. '<p>Every collection starts with culture: the prints, the colours and the craft we grew up around. We cut them into bold silhouettes and fluid shapes that feel right at a wedding, at work or on a weekend away. Ivory, burgundy, olive and mustard run through everything we make: warm, grounded, and never loud just for the sake of it.</p>'
-			. '<p>Our pieces are made to order. Choose your standard size, or give us your measurements and we make each item to fit you. Sets can be split, so a shirt in one size and trousers in another is never a problem.</p>'
-			. '<p>We make clothes for people, place, culture and movement. Most of all, we make them for you.</p>'
-			. '<h2>What we stand for</h2>'
-			. '<ul><li><strong>Rooted in culture.</strong> Prints and details that honour where they come from.</li>'
-			. '<li><strong>Designed for today.</strong> Easy to wear, easy to move in, made to last beyond one season.</li>'
-			. '<li><strong>Made for your body.</strong> Standard sizes or your own measurements, at a clear price.</li></ul>' ),
+		'about'           => array( 'About us', boje_fit_about_html() ),
 		'contact'         => array( 'Contact us',
 			'<p>We would love to hear from you. Our studio address, phone number and email will be listed here shortly.</p>'
 			. '<p>Already ordered? Your order number is your reference. Open your order from the link in your confirmation email to see its status or upload your proof of payment.</p>' ),
@@ -61,4 +52,28 @@ function boje_fit_page_content() {
 			. '<p>Orders ship once payment is confirmed. Custom-size items ship after they are made. You will get an email when your order is on its way.</p>'
 			. '<p>Any customs duties or import taxes outside Nigeria are paid by the customer.</p>' ),
 	);
+}
+
+/** The About us story, from Boje Ambrose's own words. */
+function boje_fit_about_html() {
+	return '<p class="lede">Welcome to Boje Ambrose. We are a homegrown brand of ethnic fusion and Afrocentric design, and we are so glad you found us.</p>'
+		. '<p>We create sustainable African clothing for women, designed with indigenous fabric and shaped by craftsmanship, ingenuity and fresh creative perspectives. Our hope is simple: that every woman finds pieces she truly falls in love with, pieces that let her express herself boldly while she celebrates her heritage.</p>'
+		. '<h2>Every woman is more than one woman.</h2>'
+		. '<p>She is bold on Friday and calm on Sunday. She is vivacious at the wedding and perhaps a little more conservative in the boardroom. She is a daughter, a friend, a leader, a dreamer, sometimes all before lunch.</p>'
+		. '<blockquote>None of these is a costume. Each is a real version of her, and each one is valid and welcome.</blockquote>'
+		. '<p>Boje Ambrose was made for that journey. We never ask you to choose who you are. As each version of you shows up, we are here to help you express her fully, through colour, through cut, and through fabric that carries a story of its own.</p>'
+		. '<h2>Rooted in heritage, made for today</h2>'
+		. '<p>Every piece begins with indigenous fabric: prints and textiles that hold the memory of the hands, places and celebrations that came before us. We honour that heritage, then bring fresh eyes to it, fusing tradition with clean, modern silhouettes. The result is clothing that feels as natural at a Sunday lunch as it does at a wedding or in a meeting room.</p>'
+		. '<h2>Made with care, made to last</h2>'
+		. '<p>We make each piece to order, in your standard size or to your own measurements, because you deserve clothes that fit the way you live. Making to order also means we only make what is wanted, so less goes to waste. We would rather create fewer, better things that you will reach for again and again.</p>'
+		. '<ul>'
+		. '<li><strong>Ethnic fusion.</strong> Afrocentric design with a contemporary point of view.</li>'
+		. '<li><strong>Indigenous fabric.</strong> Textiles that celebrate where we come from.</li>'
+		. '<li><strong>Craftsmanship.</strong> Thoughtful details, finished with care.</li>'
+		. '<li><strong>Made for her.</strong> Sizes and custom fits for every woman.</li>'
+		. '</ul>'
+		. '<h2>A style for every shade of you</h2>'
+		. '<p>Your story is still being written, and we want to grow with it. As your needs, your desires and your momentum change, we keep evolving too, so there is always something here that feels like you.</p>'
+		. '<p>Come in, take your time, and find the piece that speaks to the woman you are today.</p>'
+		. '<p class="signoff">Own your elegance.<br>Enjoy your story.</p>';
 }

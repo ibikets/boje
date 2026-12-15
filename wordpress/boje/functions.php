@@ -5,10 +5,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_THEME_VERSION', '1.2.0' );
+define( 'BOJE_THEME_VERSION', '1.3.0' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/shop.php';
+require_once get_template_directory() . '/inc/story.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -106,3 +107,8 @@ add_action( 'wp_head', function () {
 		echo '<meta property="og:image" content="' . esc_url( get_the_post_thumbnail_url( null, 'large' ) ) . "\">\n";
 	}
 }, 2 );
+
+/** Mark that scripts run, so story sections can fade in without hiding them when scripts are off. */
+add_action( 'wp_head', function () {
+	echo "<script>if('IntersectionObserver' in window){document.documentElement.classList.add('js')}</script>\n";
+}, 1 );

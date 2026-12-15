@@ -35,9 +35,10 @@ function boje_fit_setup_page() {
 				'shipping' => 'Shipping zones: Nigeria, Africa, Europe, North America, each with DHL, FedEx, UPS and Redwood demo rates',
 				'catalog'  => 'Categories and the 5 sample outfits from the prototype, with photos',
 				'pages'    => 'Pages: home, about, contact, size guide, FAQs and policies; classic cart and checkout; menus',
+				'story'    => 'Brand story: replace the About us page text with the Boje Ambrose story (overwrites edits to that page)',
 			);
 			foreach ( $parts as $k => $label ) {
-				echo '<p><label><input type="checkbox" name="parts[]" value="' . esc_attr( $k ) . '" checked> ' . esc_html( $label ) . '</label></p>';
+				echo '<p><label><input type="checkbox" name="parts[]" value="' . esc_attr( $k ) . '"' . ( 'story' === $k ? '' : ' checked' ) . '> ' . esc_html( $label ) . '</label></p>';
 			}
 			?>
 			<p><button class="button button-primary" name="boje_run_setup" value="1">Run set-up</button></p>
@@ -48,6 +49,14 @@ function boje_fit_setup_page() {
 
 function boje_fit_run_setup( $parts ) {
 	$log = array();
+	if ( in_array( 'story', $parts, true ) ) {
+		$about = get_page_by_path( 'about' );
+		if ( $about ) {
+			wp_update_post( array( 'ID' => $about->ID, 'post_content' => boje_fit_about_html() ) );
+			$log[] = 'About us page updated with the brand story.';
+		}
+		remove_theme_mod( 'boje_edit_text' );
+	}
 	if ( in_array( 'settings', $parts, true ) ) {
 		$opts = array(
 			'woocommerce_currency'                  => 'NGN',
