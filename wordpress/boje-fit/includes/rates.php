@@ -324,8 +324,11 @@ function boje_rates_page() {
 		<style>
 			.boje-rates table.widefat input[type=text]{width:100%;max-width:120px}
 			.boje-rates .intl-wrap{overflow-x:auto;max-width:100%}
-			.boje-rates .intl-wrap input[type=text]{width:78px}
-			.boje-rates .intl-wrap .days input{width:80px}
+			.boje-rates .intl-wrap input[type=text]{width:84px;min-width:84px;max-width:none}
+			.boje-rates #boje-intl{width:auto;table-layout:auto}
+			.boje-rates #boje-intl select{width:190px}
+			.boje-rates #boje-intl th:first-child,.boje-rates #boje-intl td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+			.boje-rates .intl-wrap .days input{width:80px;min-width:80px}
 			.boje-rates .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;padding:12px;background:#fff;border:1px solid #dcdcde}
 		</style>
 		<h2 class="nav-tab-wrapper">
