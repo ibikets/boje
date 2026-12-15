@@ -289,3 +289,6 @@ ul.products li.boje-li{width:auto!important;margin:0!important;float:none!import
 .carrier-select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--charcoal);background:var(--ivory);color:var(--charcoal);font:inherit;border-radius:0}
 .carrier-select:focus{outline:2px solid var(--sage);outline-offset:1px}
 tr.boje-weight small{color:var(--olive)}
+.size-table{width:100%;max-width:620px;border-collapse:collapse;margin:16px 0 24px;font-size:14px}
+.size-table th,.size-table td{border-bottom:1px solid var(--parchment);padding:10px 12px;text-align:left}
+.size-table thead th{background:var(--parchment);font-weight:600;letter-spacing:.04em}

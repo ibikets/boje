@@ -11,6 +11,7 @@
 				<?php endforeach; ?>
 				<?php $mail = boje_mod( 'boje_email' ); ?>
 				<?php if ( $mail ) : ?><p><?php echo is_email( $mail ) ? '<a href="mailto:' . esc_attr( $mail ) . '">' . esc_html( $mail ) . '</a>' : esc_html( $mail ); ?></p><?php endif; ?>
+				<?php if ( ! boje_mod( 'boje_address' ) && ! boje_mod( 'boje_phone' ) && ! $mail ) : ?><p>Studio details coming soon.</p><?php endif; ?>
 				<?php if ( boje_mod( 'boje_instagram' ) ) : ?><p><a href="<?php echo esc_url( boje_mod( 'boje_instagram' ) ); ?>" rel="noopener" target="_blank">Instagram</a></p><?php endif; ?>
 			</div>
 		</div>

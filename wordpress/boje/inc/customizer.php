@@ -19,9 +19,9 @@ function boje_defaults() {
 		'boje_edit_link'     => '',
 		'boje_look_title'    => 'People, place, culture, movement, you.',
 		'boje_news_eyebrow'  => 'Be first to each collection',
-		'boje_address'       => '[Studio address]',
-		'boje_phone'         => '[Phone number]',
-		'boje_email'         => '[Email address]',
+		'boje_address'       => '',
+		'boje_phone'         => '',
+		'boje_email'         => '',
 		'boje_instagram'     => '',
 	);
 }

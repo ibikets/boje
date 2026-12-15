@@ -231,17 +231,15 @@ function boje_fit_setup_catalog() {
 
 function boje_fit_setup_pages() {
 	$log   = array();
-	$todo  = '<p>[Text to be supplied by Boje Ambrose.]</p>';
-	$pages = array(
-		'home'               => array( 'Home', '' ),
-		'about'              => array( 'About us', '<p>Rooted in culture, designed for today. Bold silhouettes and fluid movement, made for people, place, culture and movement.</p>' . $todo ),
-		'contact'            => array( 'Contact us', '<p>Studio: [Studio address]<br>Phone: [Phone number]<br>Email: [Email address]</p>' ),
-		'size-guide'         => array( 'Size and fit guide', '<p>' . esc_html( boje_fit_opt( 'measure_help' ) ) . '</p><p>Every outfit can be made to your measurements. Choose "Custom" for any item on the outfit page.</p>' . $todo ),
-		'faqs'               => array( 'FAQs', '<h3>How do I pay?</h3><p>By bank transfer. After you place your order you get our bank details and your order number. Use the order number as the payment reference, then upload your proof of payment on your order page.</p><h3>When will my order ship?</h3><p>Once your payment is confirmed. Custom-size items need extra working days to make.</p>' . $todo ),
-		'order-policy'       => array( 'Order policy', $todo ),
-		'return-policy'      => array( 'Return policy', $todo ),
-		'shipping-policy'    => array( 'Shipping policy', '<p>Shipping is worked out from the parcel weight, the destination and the carrier you choose at checkout.</p>' . $todo ),
-	);
+	$pages = array_merge( array( 'home' => array( 'Home', '' ) ), boje_fit_page_content() );
+	foreach ( $pages as $slug => $pg ) {
+		// Fill pages that still hold the old placeholder text; pages the client has edited are left alone.
+		$ex = get_page_by_path( $slug );
+		if ( $ex && $pg[1] && ( '' === trim( $ex->post_content ) || false !== strpos( $ex->post_content, '[Text to be supplied' ) || false !== strpos( $ex->post_content, '[Studio address]' ) ) ) {
+			wp_update_post( array( 'ID' => $ex->ID, 'post_content' => $pg[1] ) );
+			$log[] = 'Page text filled in: ' . $pg[0] . '.';
+		}
+	}
 	$ids = array();
 	foreach ( $pages as $slug => $pg ) {
 		$ex = get_page_by_path( $slug );
@@ -251,6 +249,9 @@ function boje_fit_setup_pages() {
 		}
 		$ids[ $slug ] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $pg[0], 'post_content' => $pg[1] ) );
 		$log[]        = 'Page added: ' . $pg[0] . '.';
+	}
+	if ( '' === get_theme_mod( 'boje_edit_text', '' ) ) {
+		set_theme_mod( 'boje_edit_text', 'Boje Ambrose makes clothes that carry culture into everyday life: bold prints, fluid cuts and warm colours, made to order in your size or to your own measurements.' );
 	}
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $ids['home'] );
