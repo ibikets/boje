@@ -251,6 +251,26 @@ add_action( 'admin_init', function () {
 } );
 
 /** Reads either CSV (it knows which by the first column heading). Returns true on success. */
+/** Country code from a CSV row: the code if valid, otherwise looked up from the country name (for rows the agent adds). */
+function boje_rates_country_code( $code, $name ) {
+	$code      = strtoupper( trim( (string) $code ) );
+	$countries = WC()->countries->get_countries();
+	if ( '*' === $code || isset( $countries[ $code ] ) ) {
+		return $code;
+	}
+	$want = strtolower( trim( (string) ( '' !== $code ? $code : $name ) ) );
+	if ( in_array( $want, array( 'all other countries', 'all others', 'rest of the world', 'others' ), true ) ) {
+		return '*';
+	}
+	foreach ( $countries as $c => $n ) {
+		$n = strtolower( html_entity_decode( $n ) );
+		if ( $want === $n || $want === trim( preg_replace( '/\s*\(.*\)/', '', $n ) ) ) {
+			return $c;
+		}
+	}
+	return '';
+}
+
 function boje_rates_import_csv( $file ) {
 	$fh = fopen( $file, 'r' );
 	if ( ! $fh ) {
@@ -284,7 +304,7 @@ function boje_rates_import_csv( $file ) {
 		}
 		$rows = array();
 		while ( ( $r = fgetcsv( $fh ) ) !== false ) {
-			$code = strtoupper( trim( $r[0] ?? '' ) );
+			$code = boje_rates_country_code( $r[0] ?? '', $r[1] ?? '' );
 			if ( '' === $code ) {
 				continue;
 			}
