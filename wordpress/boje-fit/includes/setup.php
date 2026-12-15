@@ -65,6 +65,7 @@ function boje_fit_run_setup( $parts ) {
 			'woocommerce_ship_to_countries'         => '',
 			'woocommerce_shipping_cost_requires_address' => 'no',
 			'woocommerce_enable_reviews'            => 'no',
+			'woocommerce_cart_redirect_after_add'   => 'yes',
 			'woocommerce_hold_stock_minutes'        => '',
 			'woocommerce_coming_soon'               => get_option( 'woocommerce_coming_soon', 'no' ),
 		);
