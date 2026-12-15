@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_THEME_VERSION', '1.4.0' );
+define( 'BOJE_THEME_VERSION', '1.4.1' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/shop.php';

@@ -31,7 +31,7 @@ $calculator_text          = '';
 	<td data-title="<?php echo esc_attr( $package_name ); ?>">
 		<?php if ( ! empty( $available_methods ) && is_array( $available_methods ) ) : ?>
 			<?php if ( 1 < count( $available_methods ) ) : ?>
-				<label class="carrier-label" for="shipping_method_<?php echo (int) $index; ?>">Carrier</label>
+				<label class="carrier-label" for="shipping_method_<?php echo (int) $index; ?>">Choose your courier</label>
 				<select name="shipping_method[<?php echo (int) $index; ?>]" data-index="<?php echo (int) $index; ?>" id="shipping_method_<?php echo (int) $index; ?>" class="shipping_method carrier-select">
 					<?php foreach ( $available_methods as $method ) : ?>
 						<option value="<?php echo esc_attr( $method->id ); ?>" <?php selected( $method->id, $chosen_method ); ?>><?php echo esc_html( boje_carrier_option_label( $method ) ); ?></option>

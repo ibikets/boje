@@ -34,8 +34,7 @@ function boje_fit_page_content() {
 			. '<h3>When will my order ship?</h3><p>Once your payment is confirmed. Standard sizes are prepared within a few working days. Custom-size items need about ' . (int) boje_fit_opt( 'custom_days' ) . ' extra working days to make.</p>'
 			. '<h3>Can I order my own measurements?</h3><p>Yes. On any outfit page, choose "Custom" for an item and enter your measurements. A small custom-size fee is added and shown before you order.</p>'
 			. '<h3>Can I mix sizes in a set?</h3><p>Yes. Each item in a set has its own size, so you can wear a small top with medium trousers.</p>'
-			. '<h3>How much is delivery?</h3><p>Within Nigeria, delivery is priced by state. Outside Nigeria, it depends on the country and the total weight of your parcel. You see the exact price and delivery time at checkout as soon as you enter your address.</p><h3>Do you ship outside Nigeria?</h3><p>Yes, to most countries, for parcels up to ' . (int) boje_rates_intl_max() . ' kg. For anything heavier, contact us and we will arrange it with you.</p>'
-			. '<h3>What if I do not pay?</h3><p>Bank transfer orders without payment or proof of payment are cancelled after ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours.</p>' ),
+			. '<h3>How much is delivery?</h3><p>Within Nigeria, delivery is priced by state. Abroad, you choose your courier at checkout (DHL, FedEx, UPS or Aramex, depending on the country), and the price depends on the country and the total weight of your parcel. You see each price and delivery time as soon as you enter your address.</p><h3>Do you ship outside Nigeria?</h3><p>Yes, to the UK, the US, Canada, much of Europe, Ghana, the UAE, China, Japan and Australia. Express couriers take parcels up to 5 kg; heavier parcels to the UK, US and Canada go by cargo. Somewhere else, or a bigger order? Contact us and we will send you a quote.</p><h3>Will I pay customs duty?</h3><p>Where FedEx charges a customs fee before shipping, it is already in the FedEx price you see. For other couriers, any import duty is paid by you when the parcel arrives.</p><h3>What if I do not pay?</h3><p>Bank transfer orders without payment or proof of payment are cancelled after ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours.</p>' ),
 		'order-policy'    => array( 'Order policy',
 			'<p>Orders paid online with Paystack are confirmed straight away. If you choose direct bank transfer, your order is confirmed once we receive the payment. Please use your order number as the payment reference and upload your proof of payment on your order page.</p>'
 			. '<p>Bank transfer orders that are not paid within ' . (int) boje_fit_opt( 'cancel_hours' ) . ' hours are cancelled automatically.</p>'
@@ -47,10 +46,11 @@ function boje_fit_page_content() {
 			. '<p>If an item is faulty or wrong, we cover the return shipping and repair, remake or refund it. Otherwise return shipping is paid by the customer.</p>'
 			. '<p>Refunds are made by bank transfer within 7 working days of receiving the return.</p>' ),
 		'shipping-policy' => array( 'Shipping policy',
-			'<p>We deliver to all 36 states of Nigeria and the FCT, and to most countries abroad, through our shipping partner.</p>'
-			. '<p>Within Nigeria, the delivery price depends on your state, with a small charge for each extra kilogram on heavier parcels. Outside Nigeria, it depends on the country and the total weight of your order (packaging included), for parcels up to ' . (int) boje_rates_intl_max() . ' kg. The price and the delivery time in working days are shown at checkout before you pay.</p>'
+			'<p>We deliver to all 36 states of Nigeria and the FCT. Abroad we ship with Redwood Logistics to the UK, the US, Canada, much of Europe, Ghana, the UAE, China, Japan and Australia.</p>'
+			. '<p>Within Nigeria, the delivery price depends on your state, with a small charge for each extra kilogram on heavier parcels. Abroad, you choose your courier at checkout (DHL, FedEx, UPS or Aramex, where available). The price depends on the country, the courier and the total weight of your order (packaging included). Express couriers take parcels up to 5 kg; heavier parcels to the UK, US and Canada go by cargo, charged per kg with a 10 kg minimum. Each price and delivery time in working days is shown at checkout before you pay.</p>'
+			. '<p>Where FedEx charges a customs fee before shipping, it is included in the FedEx price. Otherwise, customs duties or import taxes outside Nigeria are paid by the customer when the parcel arrives.</p>'
 			. '<p>Orders ship once payment is confirmed. Custom-size items ship after they are made. You will get an email when your order is on its way.</p>'
-			. '<p>Any customs duties or import taxes outside Nigeria are paid by the customer.</p>' ),
+			 ),
 	);
 }
 

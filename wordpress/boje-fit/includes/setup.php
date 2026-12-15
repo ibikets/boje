@@ -342,7 +342,7 @@ function boje_fit_setup_shipping() {
 	$log = array_merge( $log, boje_fit_zone_use_rates( new WC_Shipping_Zone( 0 ), 'Every other country' ) );
 	// Refresh pages that still describe the old carriers or bank-transfer-only payment (pages edited by hand are left alone).
 	$content = boje_fit_page_content();
-	$old     = array( 'DHL, FedEx', 'Choose your carrier', '<p>By bank transfer. After you place', 'confirmed once we receive your bank transfer' );
+	$old     = array( 'DHL, FedEx', 'Choose your carrier', 'to most countries abroad', 'Yes, to most countries', '<p>By bank transfer. After you place', 'confirmed once we receive your bank transfer' );
 	foreach ( array( 'faqs', 'order-policy', 'shipping-policy' ) as $slug ) {
 		$pg = get_page_by_path( $slug );
 		if ( ! $pg ) {
@@ -356,7 +356,7 @@ function boje_fit_setup_shipping() {
 			}
 		}
 	}
-	$log[] = 'Delivery prices come from WooCommerce > Shipping rates. Sample prices are filled in until the shipping agent sends the real list.';
+	$log[] = 'Delivery prices come from WooCommerce > Shipping rates: the Redwood rate card abroad, sample prices in Nigeria until the real list arrives.';
 	return $log;
 }
 

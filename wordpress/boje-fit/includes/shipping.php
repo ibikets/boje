@@ -102,7 +102,26 @@ class Boje_Rate_Table_Shipping extends WC_Shipping_Method {
 	public function calculate_shipping( $package = array() ) {
 		$dest = $package['destination'] ?? array();
 		$w    = Boje_Carrier_Shipping::package_weight( $package );
-		$q    = boje_rates_quote( $dest['country'] ?? '', $dest['state'] ?? '', $w );
+		$country = $dest['country'] ?? '';
+		if ( 'NG' !== $country ) {
+			foreach ( boje_rates_quotes( $country, $w ) as $q ) {
+				$meta = array( 'Parcel weight' => wc_format_weight( round( $w, 2 ) ), 'Rate' => $q['note'] );
+				if ( $q['fee'] > 0 ) {
+					$meta['Customs fee included'] = html_entity_decode( wp_strip_all_tags( wc_price( $q['fee'] ) ) );
+				}
+				$this->add_rate(
+					array(
+						'id'        => $this->get_rate_id( sanitize_title( $q['carrier'] ) ),
+						'label'     => $q['label'] . ( $q['days'] ? ' (' . $q['days'] . ' working days)' : '' ),
+						'cost'      => $q['cost'],
+						'package'   => $package,
+						'meta_data' => $meta,
+					)
+				);
+			}
+			return;
+		}
+		$q = boje_rates_quote( $country, $dest['state'] ?? '', $w );
 		if ( ! $q ) {
 			return;
 		}

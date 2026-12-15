@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Boje Fit
  * Description: Outfit items with standard or custom sizes, versions and extras, shipping rate tables (Nigeria by state, abroad by country and weight), and the pay-by-transfer flow for the Boje Ambrose store.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: Boje Ambrose
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_FIT_VERSION', '1.5.0' );
+define( 'BOJE_FIT_VERSION', '1.6.0' );
 define( 'BOJE_FIT_FILE', __FILE__ );
 define( 'BOJE_FIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BOJE_FIT_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,11 @@ add_filter( 'woocommerce_shipping_methods', function ( $methods ) {
 add_action( 'init', function () {
 	if ( function_exists( 'WC' ) && false === get_option( 'boje_rates_ng', false ) ) {
 		boje_rates_seed();
+	}
+	// Swap the first sample international table for the Redwood rate card (once).
+	$intl = get_option( 'boje_rates_intl' );
+	if ( is_array( $intl ) && empty( $intl['source'] ) && empty( $intl['edited'] ) && isset( $intl['rows'][0] ) && ! isset( $intl['rows'][0]['carrier'] ) ) {
+		update_option( 'boje_rates_intl', boje_rates_intl_sample(), false );
 	}
 }, 20 );
 

@@ -32,35 +32,104 @@ function boje_rates_ng_sample() {
 	return $out;
 }
 
-/** Sample international rates: a price for each weight band, per country. "*" covers every other country. */
+/**
+ * International rates from the Redwood Logistics rate card (November 2026), in naira, VAT included.
+ * One row per country and carrier. Express carriers go up to 5 kg; Redwood Cargo (UK, US, Canada) is per kg with a 10 kg minimum.
+ * The FedEx customs fee, paid in Nigeria, is included in the FedEx price and kept in "fee" so it can be shown.
+ */
 function boje_rates_intl_sample() {
-	$bands = array( 0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 );
-	$plan  = array(
-		'GB' => array( 25000, 9000, '3 to 5' ),
-		'IE' => array( 27000, 9500, '3 to 5' ),
-		'US' => array( 30000, 11000, '3 to 6' ),
-		'CA' => array( 31000, 11500, '4 to 6' ),
-		'DE' => array( 28000, 10000, '4 to 6' ),
-		'FR' => array( 28000, 10000, '4 to 6' ),
-		'NL' => array( 28000, 10000, '4 to 6' ),
-		'IT' => array( 29000, 10500, '4 to 7' ),
-		'ES' => array( 29000, 10500, '4 to 7' ),
-		'GH' => array( 15000, 5500, '2 to 4' ),
-		'ZA' => array( 22000, 8000, '3 to 5' ),
-		'KE' => array( 22000, 8000, '3 to 5' ),
-		'AE' => array( 24000, 8500, '3 to 5' ),
-		'AU' => array( 36000, 13000, '5 to 8' ),
-		'*'  => array( 40000, 14000, '5 to 10' ),
+	$bands = array( 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 );
+	// zone => carrier => array( days, fee per band (4), prices per band 2/3/4/5 kg ).
+	$zones = array(
+		'us'     => array(
+			'FedEx'          => array( '5 to 8', array( 28000, 35000, 40000, 40000 ), array( 101995, 156990, 196990, 217490 ) ),
+			'DHL'            => array( '3 to 5', null, array( 107990, 171490, 231990, 290490 ) ),
+			'UPS'            => array( '6 to 8', null, array( 140990, 182490, 211990, 246490 ) ),
+			'Aramex Premium' => array( '8 to 12', null, array( 283990, 291490, 298990, 306490 ) ),
+		),
+		'ca'     => array(
+			'FedEx'          => array( '6 to 10', array( 40000, 40000, 45000, 45000 ), array( 137990, 169490, 207990, 236490 ) ),
+			'DHL'            => array( '3 to 5', null, array( 107990, 171490, 231990, 290490 ) ),
+			'Aramex Premium' => array( '8 to 12', null, array( 283990, 291490, 298990, 306490 ) ),
+		),
+		'gb'     => array(
+			'FedEx'          => array( '3 to 5', null, array( 92490, 130990, 174490, 196490 ) ),
+			'DHL'            => array( '3 to 5', null, array( 94990, 144490, 190990, 235490 ) ),
+			'UPS'            => array( '6 to 8', null, array( 128990, 155490, 193990, 223490 ) ),
+			'Aramex Premium' => array( '6 to 8', null, array( 140990, 148490, 155990, 163490 ) ),
+		),
+		'eu'     => array(
+			'FedEx'          => array( '6 to 7', array( 35000, 40000, 50000, 50000 ), array( 102490, 137490, 177990, 196490 ) ),
+			'DHL'            => array( '3 to 5', null, array( 114990, 181490, 239990, 296490 ) ),
+			'UPS'            => array( '6 to 8', null, array( 142990, 177490, 204990, 234490 ) ),
+			'Aramex Premium' => array( '8 to 12', null, array( 245990, 253490, 260990, 268490 ) ),
+		),
+		'se'     => array(
+			'FedEx'          => array( '6 to 8', array( 35000, 40000, 50000, 50000 ), array( 112990, 159490, 190990, 205490 ) ),
+			'DHL'            => array( '3 to 5', null, array( 114990, 181490, 239990, 296490 ) ),
+			'UPS'            => array( '6 to 8', null, array( 142990, 177490, 204990, 234490 ) ),
+			'Aramex Premium' => array( '8 to 12', null, array( 245990, 253490, 260990, 268490 ) ),
+		),
+		'pl'     => array(
+			'DHL'            => array( '3 to 5', null, array( 114990, 181490, 239990, 296490 ) ),
+			'UPS'            => array( '6 to 8', null, array( 149990, 200490, 232990, 268490 ) ),
+			'Aramex Premium' => array( '8 to 12', null, array( 245990, 253490, 260990, 268490 ) ),
+		),
+		'gh'     => array(
+			'FedEx' => array( '6 to 10', null, array( 111990, 145490, 184990, 217990 ) ),
+			'DHL'   => array( '4 to 7', null, array( 95990, 149490, 193990, 236490 ) ),
+			'UPS'   => array( '6 to 8', null, array( 126990, 152490, 189990, 219490 ) ),
+		),
+		'ae'     => array(
+			'FedEx' => array( '6 to 10', array( 35000, 40000, 50000, 50000 ), array( 135990, 185490, 235990, 263490 ) ),
+			'DHL'   => array( '4 to 6', null, array( 122990, 193490, 256990, 321490 ) ),
+			'UPS'   => array( '7 to 10', null, array( 149990, 200490, 232990, 268490 ) ),
+		),
+		'cn'     => array(
+			'FedEx' => array( '6 to 10', array( 35000, 40000, 50000, 50000 ), array( 123990, 169490, 191990, 226490 ) ),
+			'DHL'   => array( '4 to 6', null, array( 131990, 202490, 265990, 330490 ) ),
+			'UPS'   => array( '7 to 10', null, array( 178990, 212490, 246990, 283490 ) ),
+		),
+		'jp'     => array(
+			'FedEx' => array( '6 to 10', null, array( 123990, 169490, 191990, 226490 ) ),
+			'DHL'   => array( '4 to 6', null, array( 131990, 202490, 265990, 330490 ) ),
+			'UPS'   => array( '7 to 10', null, array( 178990, 212490, 246990, 283490 ) ),
+		),
+		'au'     => array(
+			'FedEx' => array( '4 to 8', null, array( 123990, 169490, 191990, 226490 ) ),
+			'DHL'   => array( '4 to 6', null, array( 131990, 202490, 265990, 330490 ) ),
+			'UPS'   => array( '7 to 10', null, array( 193990, 231490, 268990, 309490 ) ),
+		),
 	);
-	$rows = array();
-	foreach ( $plan as $code => $p ) {
-		$prices = array();
-		foreach ( $bands as $b ) {
-			$prices[] = (int) ( round( ( $p[0] + $p[1] * max( 0, $b - 0.5 ) ) / 500 ) * 500 );
+	$countries = array(
+		'us' => array( 'US' ), 'ca' => array( 'CA' ), 'gb' => array( 'GB' ),
+		'eu' => array( 'FR', 'DE', 'ES', 'IT', 'NL', 'BE' ), 'se' => array( 'SE' ), 'pl' => array( 'PL' ),
+		'gh' => array( 'GH' ), 'ae' => array( 'AE' ), 'cn' => array( 'CN' ), 'jp' => array( 'JP' ), 'au' => array( 'AU' ),
+	);
+	$cargo = array( 'GB' => 9500, 'US' => 15500, 'CA' => 16500 );
+	$rows  = array();
+	foreach ( $countries as $zone => $codes ) {
+		foreach ( $codes as $code ) {
+			foreach ( $zones[ $zone ] as $carrier => $c ) {
+				$prices = array_fill( 0, count( $bands ), '' );
+				$fees   = array_fill( 0, count( $bands ), '' );
+				foreach ( $c[2] as $i => $price ) {
+					$fee          = $c[1] ? $c[1][ $i ] : 0;
+					$prices[ $i ] = $price + $fee;
+					$fees[ $i ]   = $fee ? $fee : '';
+				}
+				$rows[] = array( 'code' => $code, 'carrier' => $carrier, 'days' => $c[0], 'fees' => $fees, 'prices' => $prices );
+			}
+			if ( isset( $cargo[ $code ] ) ) {
+				$prices = array();
+				foreach ( $bands as $b ) {
+					$prices[] = $cargo[ $code ] * max( 10, $b );
+				}
+				$rows[] = array( 'code' => $code, 'carrier' => 'Redwood Cargo', 'days' => '5 to 10', 'fees' => array_fill( 0, count( $bands ), '' ), 'prices' => $prices );
+			}
 		}
-		$rows[] = array( 'code' => $code, 'days' => $p[2], 'prices' => $prices );
 	}
-	return array( 'bands' => $bands, 'rows' => $rows );
+	return array( 'bands' => $bands, 'rows' => $rows, 'source' => 'redwood-2026-11' );
 }
 
 function boje_rates_ng() {
@@ -116,33 +185,52 @@ function boje_rates_quote( $country, $state, $kg ) {
 			'note'  => $extra ? sprintf( 'first %s kg + %d extra kg', $base, $extra ) : sprintf( 'up to %s kg', $base ),
 		);
 	}
-	$t   = boje_rates_intl();
-	$row = null;
+	$all = boje_rates_quotes( $country, $kg );
+	return $all ? $all[0] : null;
+}
+
+/** Every carrier quote abroad for a country and weight, cheapest first. Rows for "*" are used when the country has none. */
+function boje_rates_quotes( $country, $kg ) {
+	$kg   = max( 0, (float) $kg );
+	$t    = boje_rates_intl();
+	$band = null;
+	foreach ( $t['bands'] as $i => $b ) {
+		if ( $kg <= (float) $b + 0.0001 ) {
+			$band = $i;
+			break;
+		}
+	}
+	if ( null === $band ) {
+		return array(); // Heavier than the largest band.
+	}
+	$out = array();
 	foreach ( array( $country, '*' ) as $want ) {
 		foreach ( $t['rows'] as $r ) {
-			if ( $r['code'] === $want ) {
-				$row = $r;
-				break 2;
+			if ( $r['code'] !== $want ) {
+				continue;
 			}
-		}
-	}
-	if ( ! $row ) {
-		return null;
-	}
-	foreach ( $t['bands'] as $i => $band ) {
-		if ( $kg <= (float) $band + 0.0001 ) {
-			if ( ! isset( $row['prices'][ $i ] ) || '' === (string) $row['prices'][ $i ] ) {
-				return null;
+			$price = $r['prices'][ $band ] ?? '';
+			if ( '' === (string) $price ) {
+				continue;
 			}
-			return array(
-				'cost'  => (float) $row['prices'][ $i ],
-				'label' => boje_rates_country_name( $country ),
-				'days'  => $row['days'],
-				'note'  => 'up to ' . $band . ' kg',
+			$fee   = $r['fees'][ $band ] ?? '';
+			$out[] = array(
+				'cost'    => (float) $price,
+				'carrier' => ( $r['carrier'] ?? '' ) !== '' ? $r['carrier'] : 'Delivery',
+				'label'   => ( ( $r['carrier'] ?? '' ) !== '' ? $r['carrier'] : boje_rates_country_name( $country ) ) . ( (float) $fee > 0 ? ' incl. customs fee' : '' ),
+				'days'    => $r['days'],
+				'fee'     => (float) $fee,
+				'note'    => 'up to ' . $t['bands'][ $band ] . ' kg',
 			);
 		}
+		if ( $out ) {
+			break;
+		}
 	}
-	return null; // Heavier than the largest band.
+	usort( $out, function ( $a, $b ) {
+		return $a['cost'] <=> $b['cost'];
+	} );
+	return $out;
 }
 
 /** The heaviest parcel we can price abroad (the last weight band). */
@@ -155,8 +243,11 @@ function boje_rates_intl_max() {
 add_filter( 'woocommerce_no_shipping_available_html', 'boje_rates_no_rate_message' );
 add_filter( 'woocommerce_cart_no_shipping_available_html', 'boje_rates_no_rate_message' );
 function boje_rates_no_rate_message( $html ) {
-	$max = boje_rates_intl_max();
-	return '<p class="boje-no-rate">We could not find a delivery price for this address yet. Please check the country and state. If your order is over ' . esc_html( $max ) . ' kg, or you are somewhere we do not list, contact us and we will send you a quote.</p>';
+	$c = WC()->customer;
+	if ( $c && 'NG' === $c->get_shipping_country() && '' === (string) $c->get_shipping_state() ) {
+		return '<p class="boje-no-rate">Choose your state above to see the delivery price.</p>';
+	}
+	return '<p class="boje-no-rate">We could not find a delivery price for this address and parcel weight yet. Please check the country and state. If you are somewhere we do not list, or your order is heavy, contact us and we will send you a quote.</p>';
 }
 
 /* ---------- Admin: WooCommerce > Shipping rates ---------- */
@@ -201,10 +292,12 @@ add_action( 'admin_init', function () {
 				continue;
 			}
 			$prices = array();
+			$fees   = array();
 			foreach ( $bands as $i => $b ) {
 				$prices[] = boje_rates_money( $r['prices'][ $i ] ?? '' );
+				$fees[]   = boje_rates_money( $r['fees'][ $i ] ?? '' );
 			}
-			$rows[] = array( 'code' => $code, 'days' => sanitize_text_field( $r['days'] ?? '' ), 'prices' => $prices );
+			$rows[] = array( 'code' => $code, 'carrier' => sanitize_text_field( $r['carrier'] ?? '' ), 'days' => sanitize_text_field( $r['days'] ?? '' ), 'fees' => $fees, 'prices' => $prices );
 		}
 		update_option( 'boje_rates_intl', array( 'bands' => $bands, 'rows' => $rows ), false );
 	} elseif ( 'upload' === $action && ! empty( $_FILES['csv']['tmp_name'] ) ) {
@@ -237,18 +330,31 @@ add_action( 'admin_init', function () {
 		}
 	} else {
 		$t    = boje_rates_intl();
-		$head = array( 'country_code', 'country', 'delivery_days' );
-		foreach ( $t['bands'] as $b ) {
-			$head[] = 'up_to_' . $b . 'kg';
-		}
-		fputcsv( $out, $head );
+		fputcsv( $out, boje_rates_intl_csv_head( $t['bands'] ) );
 		foreach ( $t['rows'] as $r ) {
-			fputcsv( $out, array_merge( array( $r['code'], boje_rates_country_name( $r['code'] ), $r['days'] ), $r['prices'] ) );
+			fputcsv( $out, boje_rates_intl_csv_row( $r, count( $t['bands'] ) ) );
 		}
 	}
 	fclose( $out );
 	exit;
 } );
+
+/** International CSV columns: country, carrier, days, then one price column per weight band, then the FedEx-style customs fee included in each price. */
+function boje_rates_intl_csv_head( $bands ) {
+	$head = array( 'country_code', 'country', 'carrier', 'delivery_days' );
+	foreach ( $bands as $b ) {
+		$head[] = 'up_to_' . $b . 'kg';
+	}
+	foreach ( $bands as $b ) {
+		$head[] = 'customs_fee_included_' . $b . 'kg';
+	}
+	return $head;
+}
+function boje_rates_intl_csv_row( $r, $n ) {
+	$prices = array_pad( array_slice( (array) $r['prices'], 0, $n ), $n, '' );
+	$fees   = array_pad( array_slice( (array) ( $r['fees'] ?? array() ), 0, $n ), $n, '' );
+	return array_merge( array( $r['code'], boje_rates_country_name( $r['code'] ), $r['carrier'] ?? '', $r['days'] ), $prices, $fees );
+}
 
 /** Reads either CSV (it knows which by the first column heading). Returns true on success. */
 /** Country code from a CSV row: the code if valid, otherwise looked up from the country name (for rows the agent adds). */
@@ -297,22 +403,40 @@ function boje_rates_import_csv( $file ) {
 	}
 	if ( 'country_code' === $head[0] ) {
 		$bands = array();
-		for ( $i = 3; $i < count( $head ); $i++ ) {
-			if ( preg_match( '/([0-9.]+)/', $head[ $i ], $m ) ) {
-				$bands[] = (float) $m[1];
+		$pcol  = array();
+		$fcol  = array();
+		$col   = array();
+		foreach ( $head as $i => $h ) {
+			$h = strtolower( trim( $h ) );
+			if ( preg_match( '/^customs_fee\D*([0-9.]+)/', $h, $m ) ) {
+				$fcol[ (string) (float) $m[1] ] = $i;
+			} elseif ( preg_match( '/^up_to_([0-9.]+)/', $h, $m ) ) {
+				$bands[]  = (float) $m[1];
+				$pcol[]   = $i;
+			} else {
+				$col[ $h ] = $i;
 			}
 		}
 		$rows = array();
 		while ( ( $r = fgetcsv( $fh ) ) !== false ) {
-			$code = boje_rates_country_code( $r[0] ?? '', $r[1] ?? '' );
+			$code = boje_rates_country_code( $r[0] ?? '', $r[ $col['country'] ?? 1 ] ?? '' );
 			if ( '' === $code ) {
 				continue;
 			}
 			$prices = array();
+			$fees   = array();
 			foreach ( $bands as $i => $b ) {
-				$prices[] = boje_rates_money( $r[ 3 + $i ] ?? '' );
+				$prices[] = boje_rates_money( $r[ $pcol[ $i ] ] ?? '' );
+				$fi       = $fcol[ (string) (float) $b ] ?? null;
+				$fees[]   = null === $fi ? '' : boje_rates_money( $r[ $fi ] ?? '' );
 			}
-			$rows[] = array( 'code' => $code, 'days' => sanitize_text_field( $r[2] ?? '' ), 'prices' => $prices );
+			$rows[] = array(
+				'code'    => $code,
+				'carrier' => isset( $col['carrier'] ) ? sanitize_text_field( $r[ $col['carrier'] ] ?? '' ) : '',
+				'days'    => sanitize_text_field( $r[ $col['delivery_days'] ?? 2 ] ?? '' ),
+				'fees'    => $fees,
+				'prices'  => $prices,
+			);
 		}
 		if ( ! $bands || ! $rows ) {
 			return false;
@@ -349,6 +473,7 @@ function boje_rates_page() {
 			.boje-rates #boje-intl select{width:190px}
 			.boje-rates #boje-intl th:first-child,.boje-rates #boje-intl td:first-child{position:sticky;left:0;background:#fff;z-index:1}
 			.boje-rates .intl-wrap .days input{width:80px;min-width:80px}
+			.boje-rates .intl-wrap .carrier input{width:130px;min-width:130px}
 			.boje-rates .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;padding:12px;background:#fff;border:1px solid #dcdcde}
 		</style>
 		<h2 class="nav-tab-wrapper">
@@ -396,18 +521,19 @@ function boje_rates_page() {
 				<p><label>Weight bands (kg), smallest first: <input type="text" name="bands" value="<?php echo esc_attr( implode( ', ', $t['bands'] ) ); ?>" style="width:420px"></label><br><span class="description">Each column is the price for a parcel up to that weight. Parcels over the last band get no price, and the customer is asked to contact you.</span></p>
 				<div class="intl-wrap">
 				<table class="widefat striped" id="boje-intl">
-					<thead><tr><th>Country</th><th class="days">Days</th><?php foreach ( $t['bands'] as $b ) : ?><th>≤ <?php echo esc_html( $b ); ?> kg</th><?php endforeach; ?><th>Remove</th></tr></thead>
+					<thead><tr><th>Country</th><th class="carrier">Carrier</th><th class="days">Days</th><?php foreach ( $t['bands'] as $b ) : ?><th>≤ <?php echo esc_html( $b ); ?> kg</th><?php endforeach; ?><th>Remove</th></tr></thead>
 					<tbody>
 					<?php
 					$rows   = $t['rows'];
-					$rows[] = array( 'code' => '', 'days' => '', 'prices' => array() );
+					$rows[] = array( 'code' => '', 'carrier' => '', 'days' => '', 'prices' => array(), 'fees' => array() );
 					foreach ( $rows as $i => $r ) :
 						?>
 						<tr>
 							<td><select name="intl[<?php echo (int) $i; ?>][code]"><option value="">Add a country…</option><option value="*" <?php selected( $r['code'], '*' ); ?>>All other countries</option><?php foreach ( $countries as $cc => $cn ) : if ( 'NG' === $cc ) { continue; } ?><option value="<?php echo esc_attr( $cc ); ?>" <?php selected( $r['code'], $cc ); ?>><?php echo esc_html( html_entity_decode( $cn ) ); ?></option><?php endforeach; ?></select></td>
+							<td class="carrier"><input type="text" name="intl[<?php echo (int) $i; ?>][carrier]" value="<?php echo esc_attr( $r['carrier'] ?? '' ); ?>" placeholder="DHL"></td>
 							<td class="days"><input type="text" name="intl[<?php echo (int) $i; ?>][days]" value="<?php echo esc_attr( $r['days'] ); ?>" placeholder="3 to 5"></td>
 							<?php foreach ( $t['bands'] as $j => $b ) : ?>
-								<td><input type="text" inputmode="decimal" name="intl[<?php echo (int) $i; ?>][prices][<?php echo (int) $j; ?>]" value="<?php echo esc_attr( $r['prices'][ $j ] ?? '' ); ?>"></td>
+								<td><input type="text" inputmode="decimal" name="intl[<?php echo (int) $i; ?>][prices][<?php echo (int) $j; ?>]" value="<?php echo esc_attr( $r['prices'][ $j ] ?? '' ); ?>"><input type="hidden" name="intl[<?php echo (int) $i; ?>][fees][<?php echo (int) $j; ?>]" value="<?php echo esc_attr( $r['fees'][ $j ] ?? '' ); ?>"><?php if ( (float) ( $r['fees'][ $j ] ?? 0 ) > 0 ) : ?><br><small>incl. ₦<?php echo esc_html( number_format( (float) $r['fees'][ $j ] ) ); ?> customs</small><?php endif; ?></td>
 							<?php endforeach; ?>
 							<td><?php if ( $r['code'] ) : ?><input type="checkbox" name="intl[<?php echo (int) $i; ?>][remove]" value="1" aria-label="Remove this country"><?php endif; ?></td>
 						</tr>
@@ -415,7 +541,7 @@ function boje_rates_page() {
 					</tbody>
 				</table>
 				</div>
-				<p class="description">Prices in ₦. "All other countries" is used for any country not listed. To add a country, pick it in the last row and save; a new empty row appears each time. If you change the weight bands, save first, then fill in the new columns.</p>
+				<p class="description">Prices in ₦, one row per country and carrier; shoppers choose between the carriers listed for their country. An empty price means that carrier does not take parcels of that weight. "All other countries" rows are used for any country without its own rows. To add a row, fill in the last row and save; a new empty row appears each time. If you change the weight bands, save first, then fill in the new columns.</p>
 				<p><button class="button button-primary">Save international rates</button></p>
 			</form>
 		<?php endif; ?>
@@ -423,7 +549,7 @@ function boje_rates_page() {
 		<form method="post" style="margin-top:30px">
 			<?php wp_nonce_field( 'boje_rates' ); ?>
 			<input type="hidden" name="boje_rates_action" value="reset_samples"><input type="hidden" name="tab" value="<?php echo esc_attr( $tab ); ?>">
-			<button class="button-link" onclick="return confirm('Replace both tables with the sample rates?')">Restore the sample rates</button>
+			<button class="button-link" onclick="return confirm('Replace both tables with the starting rates (sample Nigeria prices, Redwood card abroad)?')">Restore the starting rates</button>
 		</form>
 	</div>
 	<?php
@@ -432,4 +558,13 @@ function boje_rates_page() {
 /** Call the shipping row "Delivery" in the cart and checkout. */
 add_filter( 'woocommerce_shipping_package_name', function () {
 	return 'Delivery';
+} );
+
+/** Before an address is complete, say exactly what is missing so the delivery price can show. */
+add_filter( 'woocommerce_shipping_may_be_available_html', function () {
+	$c = WC()->customer;
+	if ( $c && 'NG' === $c->get_shipping_country() && '' === (string) $c->get_shipping_state() ) {
+		return '<p class="boje-no-rate">Choose your state above to see the delivery price.</p>';
+	}
+	return '<p class="boje-no-rate">Enter your country (and state in Nigeria) to see delivery prices.</p>';
 } );
