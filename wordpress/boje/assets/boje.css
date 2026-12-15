@@ -27,7 +27,9 @@ h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
 .tabs{display:flex;justify-content:center;gap:28px;font-size:11px;letter-spacing:.18em;padding:9px 0 0;color:var(--muted)}
 .tabs a{padding-bottom:7px;border-bottom:1px solid transparent}
 .tabs a:hover,.tabs a.on{color:var(--ink);border-color:var(--ink)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 20px 10px;max-width:1240px;margin:0 auto}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px clamp(6px,2.4vw,36px) 10px;max-width:1440px;margin:0 auto}
+#menuBtn{margin-left:-6px}
+.bar .r .bag{margin-right:-6px}
 .bar .logo img{height:44px;width:auto}
 .bar .r{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .ib{background:none;border:0;padding:8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;position:relative}
@@ -42,9 +44,9 @@ h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
 .modal{background:var(--paper);max-width:760px;width:100%;max-height:92vh;overflow:auto;position:relative}
 .modal .x{position:absolute;right:8px;top:8px;background:var(--ivory);border:0;font-size:22px;width:36px;height:36px;z-index:2}
 /* hero */
-.hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:min(78vh,720px);background:var(--soft)}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 55%)}
+.hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:min(78vh,720px);background:var(--cocoa);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(24,18,14,.72) 0%,rgba(24,18,14,.5) 28%,rgba(24,18,14,.22) 58%,rgba(24,18,14,.12) 100%)}
 .hero .t{position:absolute;left:0;right:0;bottom:0;z-index:2;color:var(--ivory);padding:0 20px 44px;max-width:1240px;margin:0 auto}
 .hero .t .eyebrow{color:var(--mustard)}
 .hero h1{font-family:var(--serif);font-size:clamp(40px,7vw,84px);line-height:1;margin:8px 0 6px}
@@ -87,7 +89,7 @@ section.s{padding:56px 0 8px}
 .look .row img{aspect-ratio:1;object-fit:cover;width:100%}
 .look h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin-bottom:18px}
 @media (max-width:700px){.look .row{grid-template-columns:repeat(2,1fr)}}
-.news{text-align:center;padding:56px 0}
+.news{text-align:center;padding:56px 20px}
 .news form{display:flex;max-width:460px;margin:16px auto 0}
 .news input{flex:1;min-width:0;border:1px solid var(--ink);border-right:0;padding:13px;font:inherit}
 .site-footer{background:var(--cocoa);color:var(--ivory);padding:44px 0 24px;margin-top:0}
@@ -230,7 +232,7 @@ table.car td:last-child,table.car th:last-child{text-align:right}
 .extra input{accent-color:var(--burgundy)}
 details.more{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--ink)}
 .related{padding-bottom:40px}
-.page{padding-bottom:60px}
+.wrap.page{padding-bottom:60px}
 .prose{max-width:820px;margin:0 auto;font-size:16px;line-height:1.65}
 .prose h2,.prose h3{font-family:var(--serif);font-size:28px;margin:28px 0 8px}
 .prose a{text-decoration:underline}
@@ -367,10 +369,38 @@ tr.boje-weight small{color:var(--olive)}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
 @media (max-width:860px){
-.hero::after{background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.25) 70%)}
+.hero::after{background:linear-gradient(to top,rgba(24,18,14,.8) 0%,rgba(24,18,14,.55) 35%,rgba(24,18,14,.25) 70%,rgba(24,18,14,.15) 100%)}
 .hero .btns .btn{white-space:normal;padding:12px 18px}
 .chapter,.craft{grid-template-columns:1fr}
 .chapter:nth-child(even) .ch-img{order:0}
 .chapters.compact{grid-template-columns:1fr 1fr}
 .craft-img img{min-height:300px}
+}
+
+/* Small screens: room to breathe, nothing squeezed */
+.news form{width:100%}
+.news form input{min-width:0}
+.woocommerce td.product-name dl.variation dt,.woocommerce td.product-name dl.variation dd{float:none;display:block;margin:0}
+.woocommerce td.product-name dl.variation dd{margin:0 0 6px;padding:0}
+.woocommerce td.product-name dl.variation dd p{margin:0}
+.carrier-select{max-width:100%;font-size:14px}
+.size-table td,.size-table th{white-space:nowrap}
+.prose .size-table,.story-body .size-table{display:block;overflow-x:auto}
+@media (max-width:600px){
+.hero{grid-template-columns:1fr;height:min(82vh,640px)}
+.hero img:nth-child(n+2),.hero .ph-img:nth-child(n+2){display:none}
+.hero .t{padding-bottom:32px}
+.hero p{font-size:20px}
+.woocommerce table.shop_table tr.woocommerce-shipping-totals,.woocommerce table.shop_table tr.boje-weight{display:grid;grid-template-columns:1fr}
+.woocommerce table.shop_table tr.woocommerce-shipping-totals th,.woocommerce table.shop_table tr.woocommerce-shipping-totals td,.woocommerce table.shop_table tr.boje-weight th,.woocommerce table.shop_table tr.boje-weight td{display:block;width:auto;text-align:left!important;border-top:0}
+.woocommerce table.shop_table tr.woocommerce-shipping-totals th,.woocommerce table.shop_table tr.boje-weight th{border-top:1px solid var(--line);padding-bottom:4px}
+.woocommerce table.shop_table tr.woocommerce-shipping-totals td::before,.woocommerce table.shop_table tr.boje-weight td::before{display:none}
+.woocommerce-checkout-review-order-table,.woocommerce-checkout-review-order-table thead,.woocommerce-checkout-review-order-table tbody,.woocommerce-checkout-review-order-table tfoot{display:block;width:100%}
+.woocommerce-checkout-review-order-table tr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid var(--line)}
+.woocommerce-checkout-review-order-table tr th,.woocommerce-checkout-review-order-table tr td{border-top:0!important;flex:0 1 auto}
+.woocommerce-checkout-review-order-table td.product-name{flex:1 1 auto;min-width:0}
+.woocommerce table.shop_table.woocommerce-checkout-review-order-table tr.woocommerce-shipping-totals,.woocommerce table.shop_table.woocommerce-checkout-review-order-table tr.boje-weight{display:flex;flex-direction:column;gap:0}
+.carrier-select{width:100%}
+.story-body{font-size:17px}
+.chapters.compact{grid-template-columns:1fr}
 }

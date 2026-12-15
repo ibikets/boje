@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_THEME_VERSION', '1.3.1' );
+define( 'BOJE_THEME_VERSION', '1.4.0' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/shop.php';
@@ -112,3 +112,21 @@ add_action( 'wp_head', function () {
 add_action( 'wp_head', function () {
 	echo "<script>if('IntersectionObserver' in window){document.documentElement.classList.add('js')}</script>\n";
 }, 1 );
+
+/** Favicon and home-screen icons from the Boje Ambrose logo, unless a Site Icon is set in Customize. */
+add_action( 'wp_head', 'boje_icons', 3 );
+add_action( 'admin_head', 'boje_icons' );
+add_action( 'login_head', 'boje_icons' );
+function boje_icons() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$u = get_template_directory_uri() . '/assets/icons/';
+	$v = '?v=' . BOJE_THEME_VERSION;
+	echo '<link rel="icon" href="' . esc_url( $u . 'favicon.ico' . $v ) . '" sizes="any">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $u . 'favicon-32.png' . $v ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="16x16" href="' . esc_url( $u . 'favicon-16.png' . $v ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $u . 'icon-192.png' . $v ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $u . 'apple-touch-icon.png' . $v ) . '">' . "\n";
+	echo '<meta name="theme-color" content="#FFFDE4">' . "\n";
+}

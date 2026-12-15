@@ -138,3 +138,16 @@ add_filter( 'gettext', function ( $t, $text, $domain ) {
 	);
 	return $map[ $text ] ?? $t;
 }, 10, 3 );
+
+/** Carrier dropdown text with the price first, so it never gets cut off on phones: "DHL: ₦9,600 (1 to 2 days)". */
+function boje_carrier_option_label( $method ) {
+	$label = $method->get_label();
+	$days  = '';
+	if ( preg_match( '/^(.*?)\s*\((.*)\)\s*$/', $label, $m ) ) {
+		$label = $m[1];
+		$days  = str_replace( ' working days', ' days', $m[2] );
+	}
+	$cost  = (float) $method->get_cost() + (float) array_sum( $method->get_taxes() );
+	$price = $cost > 0 ? html_entity_decode( wp_strip_all_tags( wc_price( $cost ) ) ) : 'Free';
+	return $label . ': ' . $price . ( $days ? ' (' . $days . ')' : '' );
+}

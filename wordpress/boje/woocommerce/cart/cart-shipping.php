@@ -34,7 +34,7 @@ $calculator_text          = '';
 				<label class="carrier-label" for="shipping_method_<?php echo (int) $index; ?>">Carrier</label>
 				<select name="shipping_method[<?php echo (int) $index; ?>]" data-index="<?php echo (int) $index; ?>" id="shipping_method_<?php echo (int) $index; ?>" class="shipping_method carrier-select">
 					<?php foreach ( $available_methods as $method ) : ?>
-						<option value="<?php echo esc_attr( $method->id ); ?>" <?php selected( $method->id, $chosen_method ); ?>><?php echo esc_html( wp_strip_all_tags( html_entity_decode( wc_cart_totals_shipping_method_label( $method ) ) ) ); ?></option>
+						<option value="<?php echo esc_attr( $method->id ); ?>" <?php selected( $method->id, $chosen_method ); ?>><?php echo esc_html( boje_carrier_option_label( $method ) ); ?></option>
 					<?php endforeach; ?>
 				</select>
 				<ul id="shipping_method" class="woocommerce-shipping-methods" hidden></ul>

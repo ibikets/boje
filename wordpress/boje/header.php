@@ -20,9 +20,11 @@
 			<button class="ib" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
 			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
 				<a class="ib acc" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="My account and orders"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-				<a class="ib" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg><span class="cnt"><?php echo (int) boje_cart_count(); ?></span></a>
 			<?php endif; ?>
 			<span class="cur"><?php echo function_exists( 'get_woocommerce_currency' ) ? esc_html( get_woocommerce_currency() ) : 'NGN'; ?></span>
+			<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
+			<a class="ib bag" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg><span class="cnt"><?php echo (int) boje_cart_count(); ?></span></a>
+			<?php endif; ?>
 		</div>
 	</div>
 </header>
