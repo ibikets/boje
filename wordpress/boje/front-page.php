@@ -19,7 +19,7 @@ $wc        = function_exists( 'wc_get_products' );
 		<p><?php echo esc_html( boje_mod( 'boje_hero_sub' ) ); ?></p>
 		<div class="btns">
 			<a class="btn" href="#her"><?php echo esc_html( boje_mod( 'boje_hero_button' ) ); ?></a>
-			<a class="btn line" href="<?php echo esc_url( $shop_url ); ?>">Shop the collection</a>
+			<a class="btn outline" href="<?php echo esc_url( $shop_url ); ?>">Shop the collection</a>
 		</div>
 	</div>
 </div>
