@@ -135,6 +135,7 @@ add_filter( 'woocommerce_add_cart_item_data', function ( $data, $product_id ) {
 		'unit'    => $res['unit'],
 		'weight'  => $res['weight'],
 		'desc'    => $res['desc'],
+		'rows'    => $res['rows'],
 		'version' => $res['version'],
 		'v'       => $res['v'],
 		'custom'  => $res['custom'],
@@ -171,6 +172,13 @@ add_filter( 'woocommerce_get_item_data', function ( $lines, $item ) {
 	}
 	foreach ( $item['boje']['desc'] as $d ) {
 		$lines[] = array( 'key' => esc_html( $d[0] ), 'value' => esc_html( $d[1] ) );
+	}
+	if ( ! empty( $item['boje']['rows'] ) && ( is_cart() || is_checkout() ) ) {
+		$parts = array();
+		foreach ( $item['boje']['rows'] as $r ) {
+			$parts[] = esc_html( $r[0] ) . ' ' . wp_strip_all_tags( wc_price( $r[1] ) );
+		}
+		$lines[] = array( 'key' => 'Price breakdown', 'value' => implode( ' + ', $parts ) );
 	}
 	$lines[] = array( 'key' => 'Weight', 'value' => esc_html( wc_format_weight( $item['boje']['weight'] ) . ' each' ) );
 	return $lines;
@@ -224,4 +232,57 @@ add_action( 'woocommerce_after_order_itemmeta', function ( $item_id, $item ) {
 	if ( $item instanceof WC_Order_Item_Product && $item->get_meta( '_boje_custom' ) ) {
 		echo '<p style="color:#6B1D2A;font-weight:600;margin:4px 0 0">Custom-size item: make to the measurements above.</p>';
 	}
+}, 10, 2 );
+
+/** Total order weight: shown in the cart and checkout totals, saved on the order. */
+function boje_fit_cart_weight() {
+	if ( ! WC()->cart ) {
+		return 0;
+	}
+	return (float) WC()->cart->get_cart_contents_weight() + (float) boje_fit_opt( 'packaging_kg' );
+}
+function boje_fit_weight_row() {
+	$w = boje_fit_cart_weight();
+	if ( $w <= 0 ) {
+		return;
+	}
+	printf(
+		'<tr class="boje-weight"><th>Total weight</th><td data-title="Total weight">%s <small>(includes %s packaging)</small></td></tr>',
+		esc_html( wc_format_weight( $w ) ),
+		esc_html( wc_format_weight( boje_fit_opt( 'packaging_kg' ) ) )
+	);
+}
+add_action( 'woocommerce_cart_totals_before_shipping', 'boje_fit_weight_row' );
+add_action( 'woocommerce_review_order_before_shipping', 'boje_fit_weight_row' );
+
+add_action( 'woocommerce_checkout_create_order', function ( $order ) {
+	$order->update_meta_data( '_boje_total_weight', boje_fit_cart_weight() );
+} );
+
+function boje_fit_order_weight( $order ) {
+	$w = $order->get_meta( '_boje_total_weight' );
+	return '' === $w ? null : (float) $w;
+}
+add_action( 'woocommerce_admin_order_data_after_shipping_address', function ( $order ) {
+	$w = boje_fit_order_weight( $order );
+	if ( null !== $w ) {
+		echo '<p><strong>Total weight:</strong> ' . esc_html( wc_format_weight( $w ) ) . '</p>';
+	}
+} );
+add_filter( 'woocommerce_get_order_item_totals', function ( $rows, $order ) {
+	$w = boje_fit_order_weight( $order );
+	if ( null === $w ) {
+		return $rows;
+	}
+	$new = array();
+	foreach ( $rows as $k => $r ) {
+		if ( 'shipping' === $k ) {
+			$new['boje_weight'] = array( 'label' => 'Total weight:', 'value' => esc_html( wc_format_weight( $w ) ) );
+		}
+		$new[ $k ] = $r;
+	}
+	if ( ! isset( $new['boje_weight'] ) ) {
+		$new = array_merge( array( 'boje_weight' => array( 'label' => 'Total weight:', 'value' => esc_html( wc_format_weight( $w ) ) ) ), $new );
+	}
+	return $new;
 }, 10, 2 );

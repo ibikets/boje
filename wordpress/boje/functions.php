@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_THEME_VERSION', '1.0.0' );
+define( 'BOJE_THEME_VERSION', '1.1.0' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/shop.php';
@@ -82,3 +82,27 @@ add_filter( 'body_class', function ( $c ) {
 add_filter( 'excerpt_length', function () {
 	return 24;
 } );
+
+/** Basic SEO: a meta description on every page, unless an SEO plugin already adds one. */
+add_action( 'wp_head', function () {
+	if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || class_exists( 'AIOSEO\\Plugin\\AIOSEO' ) ) {
+		return;
+	}
+	$desc = '';
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		$desc = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 30, '' );
+	} elseif ( is_tax() || is_category() ) {
+		$desc = term_description();
+	}
+	if ( is_front_page() || '' === trim( wp_strip_all_tags( (string) $desc ) ) ) {
+		$desc = get_bloginfo( 'name' ) . ': ' . get_bloginfo( 'description' ) . '. Made-to-measure and ready-to-wear outfits, delivered in Nigeria and abroad.';
+	}
+	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $desc ) ) );
+	echo '<meta name="description" content="' . esc_attr( mb_substr( $desc, 0, 160 ) ) . "\">\n";
+	echo '<meta property="og:title" content="' . esc_attr( wp_get_document_title() ) . "\">\n";
+	echo '<meta property="og:description" content="' . esc_attr( mb_substr( $desc, 0, 160 ) ) . "\">\n";
+	if ( is_singular() && has_post_thumbnail() ) {
+		echo '<meta property="og:image" content="' . esc_url( get_the_post_thumbnail_url( null, 'large' ) ) . "\">\n";
+	}
+}, 2 );

@@ -285,3 +285,7 @@ ul.products li.boje-li{width:auto!important;margin:0!important;float:none!import
 .price del{opacity:.6}
 .woocommerce .quantity .qty{border:1px solid var(--line);padding:9px;background:#fff}
 .wc-block-components-notice-banner{border-radius:0}
+.carrier-label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.carrier-select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--charcoal);background:var(--ivory);color:var(--charcoal);font:inherit;border-radius:0}
+.carrier-select:focus{outline:2px solid var(--sage);outline-offset:1px}
+tr.boje-weight small{color:var(--olive)}

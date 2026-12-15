@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Boje Fit
  * Description: Outfit items with standard or custom sizes, versions and extras, carrier shipping by weight, and the pay-by-transfer flow for the Boje Ambrose store.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Boje Ambrose
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_FIT_VERSION', '1.0.0' );
+define( 'BOJE_FIT_VERSION', '1.1.0' );
 define( 'BOJE_FIT_FILE', __FILE__ );
 define( 'BOJE_FIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BOJE_FIT_URL', plugin_dir_url( __FILE__ ) );
