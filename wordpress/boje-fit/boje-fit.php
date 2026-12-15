@@ -1,0 +1,49 @@
+<?php
+/**
+ * Plugin Name: Boje Fit
+ * Description: Outfit items with standard or custom sizes, versions and extras, carrier shipping by weight, and the pay-by-transfer flow for the Boje Ambrose store.
+ * Version: 1.0.0
+ * Author: Boje Ambrose
+ * Requires Plugins: woocommerce
+ * Requires PHP: 7.4
+ * Text Domain: boje-fit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'BOJE_FIT_VERSION', '1.0.0' );
+define( 'BOJE_FIT_FILE', __FILE__ );
+define( 'BOJE_FIT_DIR', plugin_dir_path( __FILE__ ) );
+define( 'BOJE_FIT_URL', plugin_dir_url( __FILE__ ) );
+
+require_once BOJE_FIT_DIR . 'includes/settings.php';
+require_once BOJE_FIT_DIR . 'includes/fit.php';
+require_once BOJE_FIT_DIR . 'includes/product-meta.php';
+require_once BOJE_FIT_DIR . 'includes/cart.php';
+require_once BOJE_FIT_DIR . 'includes/bank-transfer.php';
+require_once BOJE_FIT_DIR . 'includes/newsletter.php';
+require_once BOJE_FIT_DIR . 'includes/setup.php';
+
+add_action( 'woocommerce_shipping_init', function () {
+	require_once BOJE_FIT_DIR . 'includes/shipping.php';
+} );
+add_filter( 'woocommerce_shipping_methods', function ( $methods ) {
+	$methods['boje_carriers'] = 'Boje_Carrier_Shipping';
+	return $methods;
+} );
+
+register_activation_hook( __FILE__, function () {
+	if ( ! wp_next_scheduled( 'boje_fit_hourly' ) ) {
+		wp_schedule_event( time() + 300, 'hourly', 'boje_fit_hourly' );
+	}
+} );
+register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( 'boje_fit_hourly' );
+} );
+
+/** Declare compatibility with WooCommerce order storage and the cart and checkout blocks. */
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', BOJE_FIT_FILE, true );
+	}
+} );
