@@ -73,7 +73,7 @@ $craft_img = $craft_img ? $craft_img : boje_img( 'boje_edit_image' );
 		<div class="wrap"><section class="s reveal">
 			<div class="sh center"><span class="eyebrow">The collection</span><h2>A style for every shade of you</h2></div>
 			<?php boje_grid( $new, 4 ); ?>
-			<p class="center-btn"><a class="btn" href="<?php echo esc_url( $shop_url ); ?>">See everything</a></p>
+			<p class="center-btn"><a class="btn" href="<?php echo esc_url( $shop_url ); ?>">See all</a></p>
 		</section></div>
 	<?php endif; ?>
 <?php endif; ?>

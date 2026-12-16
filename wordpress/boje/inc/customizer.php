@@ -7,9 +7,9 @@ defined( 'ABSPATH' ) || exit;
 
 function boje_defaults() {
 	return array(
-		'boje_announce'      => 'Every woman is more than one woman · Made for every version of you',
+		'boje_announce'      => 'Styles for all shades of you · Made for every version of you',
 		'boje_hero_eyebrow'  => 'Boje Ambrose',
-		'boje_hero_title'    => 'Every woman is more than one woman.',
+		'boje_hero_title'    => 'Styles for all shades of you.',
 		'boje_hero_sub'      => 'Rooted in heritage, made with love for every version of you.',
 		'boje_hero_button'   => 'Meet her',
 		'boje_edit_eyebrow'  => 'Rooted in culture, designed for today',
