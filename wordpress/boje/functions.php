@@ -5,11 +5,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOJE_THEME_VERSION', '1.4.2' );
+define( 'BOJE_THEME_VERSION', '1.5.0' );
 
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/shop.php';
 require_once get_template_directory() . '/inc/story.php';
+require_once get_template_directory() . '/inc/coming-soon.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
