@@ -78,3 +78,15 @@ add_action( 'admin_menu', function () {
 		echo '<a class="button" href="' . esc_url( admin_url( 'customize.php?autofocus[section]=boje_cs' ) ) . '">Edit the text and photo</a></p></div>';
 	} );
 } );
+
+/** While coming soon is on, the store's public REST routes (cart, checkout, products) are closed to visitors too. */
+add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {
+	if ( null !== $result || ! boje_coming_soon_on() || boje_coming_soon_bypass() ) {
+		return $result;
+	}
+	$route = $request->get_route();
+	if ( 0 === strpos( $route, '/wc/store' ) || 0 === strpos( $route, '/wc/v' ) || 0 === strpos( $route, '/wp/v2/product' ) ) {
+		return new WP_Error( 'boje_coming_soon', 'The store is opening soon.', array( 'status' => 503 ) );
+	}
+	return $result;
+}, 10, 3 );
